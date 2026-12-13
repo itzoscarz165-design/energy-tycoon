@@ -2,15 +2,19 @@ print('Welcome to energy tycoon!')
 print('You are the new owner of a small energy company.')
 print('Your goal is to create energy plants and generate electricity as much as possible to sell to the consumer')
 while True:
+    
     networth = 100000
     electricity = 0
+    print(f'Your current networth is ${networth}')
+    print(f'Your current electricity generation is {electricity} units per 15 minutes')
     print('what would you like to build?')
     print('1. Coal burning plant ($50,000)')
     print('2. Hydro-electric plant ($75,000)')
     print('3. Wind turbine farm ($100,000)')
     print('4. Solar panel farm ($150,000)')
     print('5. Nuclear fission power plant ($500,000)') 
-    print('6.exit')
+    print('6. Sell electricity to consumer for $10 per unit')
+    print('7.exit')
     choice = int(input('Enter the number corresponding to your choice:   '))
     if choice == 1:
         if networth > 50000:
@@ -41,12 +45,18 @@ while True:
         else:
             print('Your company does not have enough fund to build this plant ')
     elif choice == 5:
+        money = electricity * 10
+        networth += money 
+        print(f'You have sold {electricity} units of electricity and ${money} has been added to your networth')
+    elif choice == 6:
         if networth > 500000:
             networth -= 500000
             electricity += 10000
             print('Congrats! You have built a Nuclear fission power plant and will generate 3000 units of electricity per 15 minutes') 
         else:
             print('Your company does not have enough fund to build this plant')
-    else:
-        print(f'Thank you for playing energy tycoon! /n Your final networth is {networth} and you generated {electricity} units of electricity')
+    elif choice == 7:
+        print(f'Thank you for playing energy tycoon! \n Your final networth is {networth} and you generated {electricity} units of electricity')
         break                                      
+    else :
+        print('Invalid choice . Please enter a number between 1 and 7')
