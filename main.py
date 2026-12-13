@@ -2,11 +2,51 @@ print('Welcome to energy tycoon!')
 print('You are the new owner of a small energy company.')
 print('Your goal is to create energy plants and generate electricity as much as possible to sell to the consumer')
 while True:
-    networth= '$100,000'
-    electricity=0
+    networth = 100000
+    electricity = 0
     print('what would you like to build?')
     print('1. Coal burning plant ($50,000)')
     print('2. Hydro-electric plant ($75,000)')
     print('3. Wind turbine farm ($100,000)')
     print('4. Solar panel farm ($150,000)')
-    
+    print('5. Nuclear fission power plant ($500,000)') 
+    print('6.exit')
+    choice = int(input('Enter the number corresponding to your choice:   '))
+    if choice == 1:
+        if networth > 50000:
+            networth -= 50000
+            electricity += 1000
+            print('Congrats! You have built a coal burning plant and will generate 1000 unites of electrictiy per 15 minutes')
+        else:
+            print('Your company does not have enough fund to build this plant')
+    elif choice == 2:
+        if networth > 75000:
+            networth -= 75000
+            electricity += 1500
+            print('Congrats! You have built a hydro-electric plant and will generate 1500 units of electricity per 15 minutes')
+        else:
+            print('Your company does not have enough fund to build this plant')
+    elif choice == 3:
+        if networth >100000:
+            networth -= 100000
+            electricity += 2000
+            print('Congrats! You have built a Wind-Turbine farm and will generate 2000 units of electricity per 15 minutes')
+        else:
+            print('Your company does not have enough fund to build this plant ') 
+    elif choice == 4:
+        if networth > 150000:
+            networth  -= 150000
+            electricity += 2500
+            print('Congrats! You have built a Solar Panel farm and will generate 2500 units of electricity per 15 minutes')
+        else:
+            print('Your company does not have enough fund to build this plant ')
+    elif choice == 5:
+        if networth > 500000:
+            networth -= 500000
+            electricity += 10000
+            print('Congrats! You have built a Nuclear fission power plant and will generate 3000 units of electricity per 15 minutes') 
+        else:
+            print('Your company does not have enough fund to build this plant')
+    else:
+        print(f'Thank you for playing energy tycoon! /n Your final networth is {networth} and you generated {electricity} units of electricity')
+        break                                      
