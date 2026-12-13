@@ -1,21 +1,34 @@
+#THIS IS JUST THE WELCOMING CODE
 print('Welcome to energy tycoon!')
+name = str(input('Enter your name:'))
 print('You are the new owner of a small energy company.')
 print('Your goal is to create energy plants and generate electricity as much as possible to sell to the consumer')
+# THE LOOP/THE ACTUAL GAME STARTS HERE WELL ATLEAST THE MAIN STUFF
 while True:
+
     
     networth = 100000
     electricity = 0
+    print(f'Hello C.E.O {name }!')
+    name = name.capitalize()
+    #THIS IS THE TAB OF THINGS YOU CAN BUILD AND THEIR COST
     print(f'Your current networth is ${networth}')
     print(f'Your current electricity generation is {electricity} units per 15 minutes')
     print('what would you like to build?')
-    print('1. Coal burning plant ($50,000)')
-    print('2. Hydro-electric plant ($75,000)')
-    print('3. Wind turbine farm ($100,000)')
-    print('4. Solar panel farm ($150,000)')
-    print('5. Nuclear fission power plant ($500,000)') 
+    print('1. Coal burning plant ($50,000):'\
+          'This plant will generate 1000 units of electricity per 15 minutes')
+    print('2. Hydro-electric plant ($75,000):'\
+          'This plant will generate 1500 units of electricity per 15 minutes')
+    print('3. Wind turbine farm ($100,000):'\
+          'This plant will generate 2000 units of electricity per 15 minutes')
+    print('4. Solar panel farm ($150,000):'\
+          'This plant will generate 2500 units of electricity per 15 minutes')
+    print('5. Nuclear fission power plant ($500,000):'\
+          'This plant will generate 3000 units of electricity per 15 minutes')
     print('6. Sell electricity to consumer for $10 per unit')
     print('7.exit')
     choice = int(input('Enter the number corresponding to your choice:   '))
+    #THE LOOPS 
     if choice == 1:
         if networth > 50000:
             networth -= 50000
